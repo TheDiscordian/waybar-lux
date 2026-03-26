@@ -1,0 +1,13 @@
+#!/bin/bash
+# Waybar custom module: ambient light sensor (lux)
+# Reads from an IIO illuminance sensor and outputs JSON for Waybar.
+
+SENSOR="${LUX_SENSOR:-/sys/bus/iio/devices/iio:device0/in_illuminance_raw}"
+
+if [ ! -f "$SENSOR" ]; then
+    printf '{"text": "N/A", "tooltip": "No ambient light sensor found at %s"}\n' "$SENSOR"
+    exit 0
+fi
+
+VAL=$(cat "$SENSOR")
+printf '{"text": "%s 🌣", "tooltip": "Ambient light: %s lux"}\n' "$VAL" "$VAL"
